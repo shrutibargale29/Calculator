@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Compile') {
+            steps {
+                sh '$JAVA_HOME/bin/javac Calculator.java'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                sh '$JAVA_HOME/bin/java Calculator'
+            }
+        }
+    }
+}
